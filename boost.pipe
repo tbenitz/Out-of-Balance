@@ -1,0 +1,6 @@
+# Collectible alternator badge
+edge = torus(.46,.048,segs=20) | mat("brass")
+back = cyl(.425,.105,segs=12) | bevel(rim,.026,segs=2) | mat(color=(.012,.068,.095),metallic=.54,roughness=.23)
+core = extrude2d([(.11,.351),(-.215,-.037),(-.051,-.037),(-.108,-.347),(.221,.071),(.058,.071)],.135) | bevel(all,.013) | mat(color=(1,.53,.031),metallic=.34,roughness=.19)
+rivets = cyl(.022,.145,segs=8,at=[(.369*cos(i*pi/3),.369*sin(i*pi/3),0) for i in range(6)]) | mat("chrome")
+ring = pipe(.505,.484,.092,segs=32) | mat(color=(.91,.37,.015),metallic=.6,roughness=.25)
