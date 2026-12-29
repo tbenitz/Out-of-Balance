@@ -166,7 +166,8 @@ function buildDeck(node,v){
    p.cyl((hw-.085)*Math.sin(a),.004,(hw-.085)*Math.cos(a),.024,.012,alloy,3,0,0,6);
   }
  }else{
-  function slab(y,z,depth){
+  function slab(y,z,depth,panel){
+   const p=panel;
    p.b(0,y-.091,z,w,.174,depth,paint,1,.029);
    p.b(0,y-.028,z,w-.047,.055,depth-.05,metal,2,.012);
    p.label(0,y+.002,z,w-.071,depth-.075,'sheet',0,-Q,0xdfebf3,2);
@@ -185,10 +186,15 @@ function buildDeck(node,v){
    }
   }
   if(split||tiered){
-   slab(0,hd/2,hd-.019);slab(tiered?.4:0,-hd/2,hd-.019);
+   slab(0,hd/2,hd-.019,p)
+   if(split){
+    const wing=new Parts()
+    slab(0,-hd/2,hd-.019,wing)
+    node.userData.wing=wing.make(node,'Hinged foredeck')
+   }else slab(.4,-hd/2,hd-.019,p)
    p.cyl(0,-.105,0,.068,w*.97,metal,2,0,Q,12);
    if(tiered){p.b(0,.07,-hd/2,w-.16,.35,hd-.05,trim,2);p.label(0,.11,-.022,w-.3,.088,'marker')}
-  }else slab(0,0,d);
+  }else slab(0,0,d,p);
   for(const side of sides){
    p.b(side*(hw-.16),-.098,hd+.01,.17,.113,.038,black,0,.015);
    p.b(side*(hw-.16),-.095,hd+.033,.127,.063,.016,red,5,.008);

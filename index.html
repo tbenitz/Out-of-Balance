@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0b1722">
+<title>Out of Balance — Moving Tower</title>
+<link rel="preload" href="./cover.webp" as="image">
+<link rel="preload" href="./vendor/black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='3' width='42' height='42' rx='8' fill='%23ffb313'/%3E%3Cpath fill='%23141e2c' d='M10 34L20 14H27L17 34ZM21 34L31 14H38L28 34Z'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="road"></canvas>
+<main id="home">
+ <div class="art"></div>
+ <header>
+  <div class="badge"><svg viewBox="0 0 34 35" width="34" fill="currentColor"><path d="M17 0l12 6-12 6L5 6zm-13 8 12 6v13L4 21zm26 0L18 14v13l12-6zM1 22l16 8 16-8v4l-16 8-16-8z"/></svg> Moving Tower</div>
+  <div id="tools"></div>
+ </header>
+ <section class="title">
+  <h1><span>Out of<i></i></span><span>Balance</span></h1>
+  <p>Stack it high. Get it there.</p>
+  <div id="selection"></div>
+  <button class="go" data-act="start" id="start">Start run <span>❯❯</span></button>
+ </section>
+ <nav id="nav"></nav>
+</main>
+<section id="hud" hidden>
+ <div id="mission" class="hudbox"></div>
+ <div id="distance" class="hudbox"></div>
+ <div id="score" class="hudbox"></div>
+ <button id="pause" data-act="pause" aria-label="Pause">Ⅱ</button>
+ <div id="meter" class="hudbox"></div><div id="load" class="hudbox"></div>
+ <div id="prompt"></div><div id="help"></div><div id="power"></div><div id="touch"></div>
+</section>
+<div id="playback" hidden></div>
+<section id="overlay" hidden><article id="panel"></article></section>
+<section id="loading" hidden><div><i></i><h2>Loading route</h2><span id="loadName"></span></div></section>
+<aside id="toast" hidden></aside>
+<noscript>Enable JavaScript to play Out of Balance.</noscript>
+<script>
+window.addEventListener('error',function(e){if(e.message){const el=document.querySelector('#toast');el.hidden=false;el.textContent=e.message+'  '+(e.filename||'').split('/').pop()+' '+(e.lineno||'')}})
+</script>
+<script type="module" src="./main.js"></script>
+</body></html>
